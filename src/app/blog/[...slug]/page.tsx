@@ -19,14 +19,14 @@ const components = {
   Image,
   pre: (props: any) => {
     const child = props.children;
-    
+
     const extractTextContent = (node: any): string => {
-      if (typeof node === 'string') return node;
-      if (typeof node === 'number') return String(node);
+      if (typeof node === "string") return node;
+      if (typeof node === "number") return String(node);
       if (Array.isArray(node)) {
-        return node.map(extractTextContent).join('');
+        return node.map(extractTextContent).join("");
       }
-      if (node && typeof node === 'object') {
+      if (node && typeof node === "object") {
         if (node.props?.children) {
           return extractTextContent(node.props.children);
         }
@@ -34,14 +34,14 @@ const components = {
           return extractTextContent(node.children);
         }
       }
-      return '';
+      return "";
     };
-    
+
     const codeContent = extractTextContent(
-      child?.props?.children || child || props.children
+      child?.props?.children || child || props.children,
     );
-    const language = 
-      child?.props?.className?.replace(/^language-/, '') || 'text';
+    const language =
+      child?.props?.className?.replace(/^language-/, "") || "text";
 
     return <CodeBlock code={codeContent} language={language} />;
   },
@@ -79,10 +79,10 @@ export default async function PostPage({ params }: PageParams) {
   const readingTime = getReadingTime(post.body);
 
   return (
-    <div className="relative min-h-screen flex bg-background">
-      <article className="flex-1 mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-20 max-w-4xl min-w-0 w-full overflow-hidden">
-        <div className="space-y-4 mb-8">
-          <div className="flex flex-wrap gap-2 items-center text-sm text-muted-foreground mb-4">
+    <div className="bg-background relative flex min-h-screen">
+      <article className="mx-auto w-full max-w-4xl min-w-0 flex-1 overflow-hidden px-4 py-10 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mb-8 space-y-4">
+          <div className="text-muted-foreground mb-4 flex flex-wrap items-center gap-2 text-sm">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span>·</span>
             <span>{readingTime} min read</span>
@@ -93,7 +93,7 @@ export default async function PostPage({ params }: PageParams) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-800 text-gray-300 border border-gray-700"
+                  className="inline-flex items-center rounded-full border border-gray-700 bg-gray-800 px-3 py-1 text-sm text-gray-300"
                 >
                   {tag}
                 </span>
@@ -104,14 +104,14 @@ export default async function PostPage({ params }: PageParams) {
 
         <Separator className="my-8 bg-gray-700" />
 
-        <div className="prose prose-lg max-w-none min-w-0 w-full overflow-hidden">
+        <div className="prose prose-lg w-full max-w-none min-w-0 overflow-hidden">
           <MDXRemote source={post.body} components={components} />
         </div>
 
-        <div className="mt-16 pt-8 border-t border-gray-800">
+        <div className="mt-16 border-t border-gray-800 pt-8">
           <Link
             href="/blog"
-            className="inline-flex items-center text-yellow-400 hover:text-yellow-300 transition-colors"
+            className="inline-flex items-center text-yellow-400 transition-colors hover:text-yellow-300"
           >
             ← Back to Blog
           </Link>

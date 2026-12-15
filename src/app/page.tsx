@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-/* eslint-disable react/jsx-no-target-blank */
-import React, { RefObject, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ScrollParallax } from "react-just-parallax";
-import { Parallax } from "react-parallax"
+import { Parallax } from "react-parallax";
 
 import { InfiniteTechTicker } from "@/components/ui/infinite-ticker";
 import { useAppSelector } from "../app/hooks";
@@ -16,314 +15,304 @@ import { ByTheNumbersCard } from "../components/ByTheNumbersCard/ByTheNumbersCar
 import { ScrollToTop } from "../components/ScrollToTop/ScrollToTop";
 import { HorizontalScrollCarousel } from "../components/HorizontalScrollCards/HorizontalScrollCards";
 
-const opacitySetter = (
-  componentRef: RefObject<HTMLDivElement>,
-  duration: number
-) => {
-  setTimeout(() => {
-    componentRef.current?.classList.remove("opacity-0");
-    componentRef.current?.classList.add("opacity-100");
+const opacitySetter = (component: HTMLDivElement | null, duration: number) =>
+  window.setTimeout(() => {
+    component?.classList.remove("opacity-0");
+    component?.classList.add("opacity-100");
   }, duration);
-};
 
+const TECH_ITEMS = [
+  { id: "react", name: "React", image: "/React.png" },
+  { id: "spring", name: "Spring Boot", image: "/Spring.png" },
+  { id: "terraform", name: "Terraform", image: "/Terraform.png" },
+  { id: "aws", name: "AWS", image: "/AWS.png" },
+  { id: "azure", name: "Azure", image: "/Azure.png" },
+  { id: "vue.js", name: "Vue.js", image: "/Vue.png" },
+  { id: "docker", name: "Docker", image: "/Docker.png" },
+  { id: "kubernetes", name: "Kubernetes", image: "/Kubernetes.png" },
+  { id: "argocd", name: "ArgoCD", image: "/ArgoCD.png" },
+  { id: "jenkins", name: "Jenkins", image: "/Jenkins.png" },
+  { id: "gitlabci", name: "Gitlab CI", image: "/GitLab.png" },
+] as const;
+
+const BY_THE_NUMBERS_CARDS = [
+  { number: 4, text: "Spoken Languages" },
+  { number: 8, text: "Customer facing Projects" },
+  { number: 8, text: "Years of Experience" },
+  { number: 45, text: "Certifications/Badges" },
+] as const;
+
+const EXPERTISE_CARDS = [
+  {
+    description: "Vue.js, Next.js, Angular",
+    title: "Frontend Development",
+    experience: "3 years of experience",
+  },
+  {
+    description: "Spring Boot, Java EE, Node.js / LangChain, ChromaDB",
+    title: "Backend development & GenAI solutions (RAG / Agentic AI)",
+    experience: "7 years of experience",
+  },
+  {
+    description:
+      "Kubernetes / Cloudification / Pipelining - GitLab CI & GitOps - ArgoCD",
+    title: "DevSecOps Engineer",
+    experience: "5 years of experience",
+  },
+  {
+    description: "Cloud Architecture - IBM Cloud, Azure, AWS",
+    title: "Application Architect",
+    experience: "2 years of experience",
+  },
+] as const;
+
+const FULL_NAME = "Ing. Marián Ferenc";
+const DESCRIPTION =
+  "Full Stack Developer, DevSecOps & Cloud Architecture Engineer from Košice, Slovakia.";
 
 export default function Page() {
-  
-  const techItems = [
-    { id: "react", name: "React", image: "/React.png"},
-    { id: "spring", name: "Spring Boot", image: "/Spring.png"},
-    { id: "terraform", name: "Terraform", image: "/Terraform.png"},
-    { id: "aws", name: "AWS", image: "/AWS.png"},
-    { id: "azure", name: "Azure", image: "/Azure.png"},
-    { id: "vue.js", name: "Vue.js", image: "/Vue.png"},
-    { id: "docker", name: "Docker", image: "/Docker.png"},
-    { id: "kubernetes", name: "Kubernetes", image: "/Kubernetes.png"},
-    { id: "argocd", name: "ArgoCD", image: "/ArgoCD.png"},
-    { id: "jenkins", name: "Jenkins", image: "/Jenkins.png"},
-    { id: "gitlabci", name: "Gitlab CI", image: "/GitLab.png"},
-  ];
-
   const durationClass = "duration-300";
   const animationClasses = `transform transition-all opacity-0 ${durationClass}`;
-  const hoverEffectClasses = `hover:-translate-y-1  motion-safe:hover:scale-110 ${durationClass}`;
-  const fullNammeText = "Ing. Marián Ferenc"
-  const descriptionText =
-    "Full Stack Developer, DevSecOps & Cloud Architecture Engineer from Košice, Slovakia.";
-  const byTheNumbersCard = [
-    {
-      number: 4,
-      text: "Spoken Languages"
-    },
-    {
-      number: 8,
-      text: "Customer facing Projects"
-    },
-    {
-      number: 8,
-      text: "Years of Experience"
-    },
-    {
-      number: 45,
-      text: "Certifications/Badges"
-    }
-  ];
-  const expertiseCards = [
-    {
-      description: 'Vue.js, Next.js, Angular',
-      title: 'Frontend Development',
-      experience: '3 years of experience',
-    },
-    {
-      description: 'Spring Boot, Java EE, Node.js / LangChain, ChromaDB',
-      title: 'Backend development & GenAI solutions (RAG / Agentic AI)',
-      experience: '7 years of experience',
-    },
-    {
-      description: 'Kubernetes / Cloudification / Pipelining - GitLab CI & GitOps - ArgoCD',
-      title: 'DevSecOps Engineer',
-      experience: '5 years of experience',
-    },
-    {
-      description: 'Cloud Architecture - IBM Cloud, Azure, AWS',
-      title: 'Application Architect',
-      experience: '2 years of experience',
-    },
-  ];
+  const hoverEffectClasses = `hover:-translate-y-1 motion-safe:hover:scale-110 ${durationClass}`;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLDivElement | null>(null);
   const descriptionRef = useRef<HTMLDivElement | null>(null);
   const iconsRef = useRef<HTMLDivElement | null>(null);
   const parallaxRef = useRef(null);
   const sidebarOpened = useAppSelector(selecSidebarOpened);
-  
+
   useEffect(() => {
-    if (sidebarOpened === true) {
-      addBlur();
-    } else {
-      removeBlur();
-    }
+    bodyRef.current?.classList.toggle("filter", sidebarOpened);
+    bodyRef.current?.classList.toggle("blur-sm", sidebarOpened);
   }, [sidebarOpened]);
 
-  opacitySetter(nameRef, 500);
-  opacitySetter(descriptionRef, 1000);
-  opacitySetter(iconsRef, 1500);
+  useEffect(() => {
+    const timers = [
+      opacitySetter(nameRef.current, 150),
+      opacitySetter(descriptionRef.current, 300),
+      opacitySetter(iconsRef.current, 450),
+    ];
 
-  const addBlur = () => {
-    bodyRef.current?.classList.add("filter", "blur-sm");
-  };
-
-  const removeBlur = () => {
-    bodyRef.current?.classList.remove("filter", "blur-sm");
-  };
+    return () => timers.forEach(window.clearTimeout);
+  }, []);
 
   return (
     <>
       <div className="relative pt-[35px] sm:pt-[100px]" id="hero">
-        <div className="flex justify-center items-center">
-        <motion.div
-          className="w-full"
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8, ease: "easeInOut" }}
-        >
-        <ScrollParallax strength={0.05}>
-        <span className="block text-center">
-        <p className="lg:text-6xl bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent sm:mt-0 mt-4 dark:drop-shadow-[4px_4px_6px_rgba(0,0,0,1)]">
-          {fullNammeText}
-        </p>
-      </span>
-        </ScrollParallax>
-        <div className="flex flex-col md:flex-row justify-center items-center gap-8 mt-2 sm:mt-8 w-full">
-        <div className="flex flex-col items-center w-full px-4 md:max-w-md">
-          <h2
-            ref={descriptionRef}
-            className={`drop-shadow-2xl text-center text-base sm:text-lg md:text-2xl font-mono m-4 break-words  ${animationClasses}`}
+        <div className="flex items-center justify-center">
+          <motion.div
+            className="w-full"
+            initial={{ opacity: 0, y: 100 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.45, ease: "easeOut" }}
           >
-            {descriptionText}
-          </h2>
-          <div className="flex items-center justify-center p-5">
-              <button className={`${hoverEffectClasses} "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 m-4"`}>
-                <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-3 mx-2 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                  <a
-                    href="https://www.credly.com/users/marian-ferenc/badges"
-                    target="_blank"
-                    type="submit"
-                    className={`mx-auto text-white rounded font-bold py-2 px-4 m-4 text-sm`}
+            <ScrollParallax strength={0.05}>
+              <span className="block text-center">
+                <p className="mt-4 bg-gradient-to-br from-slate-300 to-slate-500 bg-clip-text py-4 text-center text-4xl font-medium tracking-tight text-transparent sm:mt-0 lg:text-6xl dark:drop-shadow-[4px_4px_6px_rgba(0,0,0,1)]">
+                  {FULL_NAME}
+                </p>
+              </span>
+            </ScrollParallax>
+            <div className="mt-2 flex w-full flex-col items-center justify-center gap-8 sm:mt-8 md:flex-row">
+              <div className="flex w-full flex-col items-center px-4 md:max-w-md">
+                <h2
+                  ref={descriptionRef}
+                  className={`m-4 text-center font-mono text-base break-words drop-shadow-2xl sm:text-lg md:text-2xl ${animationClasses}`}
+                >
+                  {DESCRIPTION}
+                </h2>
+                <div className="flex items-center justify-center p-5">
+                  <button
+                    className={`${hoverEffectClasses} "relative m-4" inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 focus:outline-none`}
                   >
-                    Credly
-                  </a>
-                </span>
-              </button>
-              <button className={`${hoverEffectClasses} "relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 m-4"`}>
-                <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-3 mx-2 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                  <a
-                    href="/Resume-Marian-Ferenc-05-2026.pdf"
-                    download="Marian_Ferenc_2026-CV.pdf"
-                    target="_blank"
-                    type="submit"
-                    className={`mx-auto text-white rounded font-bold py-2 px-4 m-4 text-sm`}
+                    <span className="mx-2 inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+                      <a
+                        href="https://www.credly.com/users/marian-ferenc/badges"
+                        target="_blank"
+                        type="submit"
+                        className={`m-4 mx-auto rounded px-4 py-2 text-sm font-bold text-white`}
+                      >
+                        Credly
+                      </a>
+                    </span>
+                  </button>
+                  <button
+                    className={`${hoverEffectClasses} "relative m-4" inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 focus:outline-none`}
                   >
-                    Download CV
+                    <span className="mx-2 inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
+                      <a
+                        href="/Resume-Marian-Ferenc-05-2026.pdf"
+                        download="Marian_Ferenc_2026-CV.pdf"
+                        target="_blank"
+                        type="submit"
+                        className={`m-4 mx-auto rounded px-4 py-2 text-sm font-bold text-white`}
+                      >
+                        Download CV
+                      </a>
+                    </span>
+                  </button>
+                </div>
+                <div
+                  ref={iconsRef}
+                  className={`mt-4 flex justify-center space-x-4 ${animationClasses}`}
+                >
+                  <a
+                    href="https://www.linkedin.com/in/ing-marian-ferenc-slovakia/"
+                    target="_blank"
+                    className="h-16 w-16"
+                  >
+                    <Image
+                      src="/linkedin-icon.png"
+                      width={100}
+                      height={100}
+                      className={`h-16 w-16 ${hoverEffectClasses}`}
+                      alt="LinkedIn link"
+                    />
                   </a>
-                </span>
-              </button>
+                  <a
+                    href="https://medium.com/@marianferenc59"
+                    target="_blank"
+                    className="h-16 w-16"
+                  >
+                    <Image
+                      src="/medium-logo-icon.png"
+                      width={100}
+                      height={100}
+                      className={`h-16 w-16 bg-white ${hoverEffectClasses}`}
+                      alt="Medium link"
+                    />
+                  </a>
+                  <a
+                    href="https://github.com/majoferenc"
+                    target="_blank"
+                    className="h-16 w-16"
+                  >
+                    <Image
+                      src="/github-icon.png"
+                      width={100}
+                      height={100}
+                      className={`h-16 w-16 ${hoverEffectClasses} rounded-full bg-black`}
+                      alt="GitHub link"
+                    />
+                  </a>
+                  <a
+                    href="https://x.com/MarinFerenc"
+                    target="_blank"
+                    className="h-16 w-16"
+                  >
+                    <Image
+                      src="/twitter-x-logo.png"
+                      width={100}
+                      height={100}
+                      className={`h-16 w-16 ${hoverEffectClasses} rounded-full bg-black`}
+                      alt="X link"
+                    />
+                  </a>
+                </div>
+                <div></div>
+              </div>
+              {/* Photo container */}
+              <div className="flex items-center justify-center">
+                <Image
+                  src="/IMG_2255.png"
+                  width={320}
+                  height={320}
+                  sizes="(min-width: 768px) 320px, 160px"
+                  className="h-auto w-40 rounded-tr-lg md:ml-0 md:w-80"
+                  alt="Me"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </div>
             </div>
-          <div
-            ref={iconsRef}
-            className={`flex justify-center space-x-4 mt-4 ${animationClasses}`}
-          >
-            <a
-              href="https://www.linkedin.com/in/ing-marian-ferenc-slovakia/"
-              target="_blank"
-              className="h-16 w-16"
-            >
-              <Image
-                src="/linkedin-icon.png"
-                width={100}
-                height={100}
-                className={`h-16 w-16 ${hoverEffectClasses}`}
-                alt="LinkedIn link"
-              />
-            </a>
-            <a
-              href="https://medium.com/@marianferenc59"
-              target="_blank"
-              className="h-16 w-16"
-            >
-              <Image
-                src="/medium-logo-icon.png"
-                width={100}
-                height={100}
-                className={`h-16 w-16 bg-white ${hoverEffectClasses}`}
-                alt="Medium link"
-              />
-            </a>
-            <a
-              href="https://github.com/majoferenc"
-              target="_blank"
-              className="h-16 w-16"
-            >
-              <Image
-                src="/github-icon.png"
-                width={100}
-                height={100}
-                className={`h-16 w-16 ${hoverEffectClasses} bg-black rounded-full`}
-                alt="GitHub link"
-              />
-            </a>
-            <a
-              href="https://x.com/MarinFerenc"
-              target="_blank"
-              className="h-16 w-16"
-            >
-              <Image
-                src="/twitter-x-logo.png"
-                width={100}
-                height={100}
-                className={`h-16 w-16 ${hoverEffectClasses} bg-black rounded-full`}
-                alt="X link"
-              />
-            </a>
-          </div>
-          <div>
-          </div>
-        </div>
-        {/* Photo container */}
-        <div className="flex justify-center items-center">
-          <Image
-            src="/IMG_2255.png"
-            width={145}
-            height={145}
-            className="w-40 md:ml-0 md:min-w-[20rem] md:min-w-[20rem] rounded-tr-lg"
-            alt="Me"
-          />
-        </div>
-      </div>
             {/* Tech Stack Section */}
             <motion.section
-          id="tech-stack"
-          className="py-2"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <div title="Tech Stack" />
+              id="tech-stack"
+              className="py-2"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div title="Tech Stack" />
 
-          <InfiniteTechTicker items={techItems} speed={30} />
-        </motion.section>
-      <div className="text-center pb-20 mt-2">
-        <Scroll />
-      </div>
-    </motion.div>
+              <InfiniteTechTicker items={TECH_ITEMS} speed={30} />
+            </motion.section>
+            <div className="mt-2 pb-20 text-center">
+              <Scroll />
+            </div>
+          </motion.div>
         </div>
-        <div ref={bodyRef} className=" h-1/4 overflow-visible">
+        <div ref={bodyRef} className="render-lazy h-1/4 overflow-visible">
           <div>
             <div>
               <div className="pb-40">
                 <div ref={parallaxRef}>
                   <div className="mx-auto h-60">
-                  <div className="mx-auto container w-full flex flex-col justify-center items-center">
-                    <div className="flex justify-center items-center flex-col">
-                      <div className="mt-10 hover:outline-white transition-all duration-300" id="by-the-numbers">
-                        <motion.h2
-                          initial={{ opacity: 0, y: 100 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{
-                            delay: 0.3,
-                            duration: 0.8,
-                            ease: "easeInOut",
-                          }}
-                          className={`lg:text-6xl bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent ${hoverEffectClasses}`}
+                    <div className="container mx-auto flex w-full flex-col items-center justify-center">
+                      <div className="flex flex-col items-center justify-center">
+                        <div
+                          className="mt-10 transition-all duration-300 hover:outline-white"
+                          id="by-the-numbers"
                         >
-                          By the numbers
-                        </motion.h2>
+                          <motion.h2
+                            initial={{ opacity: 0, y: 100 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{
+                              delay: 0.3,
+                              duration: 0.8,
+                              ease: "easeInOut",
+                            }}
+                            className={`bg-gradient-to-br from-slate-300 to-slate-500 bg-clip-text py-4 text-center text-4xl font-medium tracking-tight text-transparent lg:text-6xl ${hoverEffectClasses}`}
+                          >
+                            By the numbers
+                          </motion.h2>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                      <ByTheNumbersCard cards={byTheNumbersCard} />
+                  <ByTheNumbersCard cards={BY_THE_NUMBERS_CARDS} />
                 </div>
               </div>
             </div>
           </div>
-          
-        <HorizontalScrollCarousel />
+
+          <HorizontalScrollCarousel />
           <div>
-          <div className="bg-primary-600 rounded-tl-[10rem] rounded-br-[10rem] min-h-[400px]">
-            <div className="pb-20 py-8">
-              <div>
-              <div className="mx-auto bg-gradient-to-l">
-                  <div className="mx-auto container w-full flex flex-col justify-center items-center">
-                    <div className="flex justify-center items-center flex-col">
-                      <div className="mt-10" id="experience">
-                        <motion.h2
-                          initial={{ opacity: 0, y: 100 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{
-                            delay: 0.3,
-                            duration: 0.8,
-                            ease: "easeInOut",
-                          }}
-                          className="lg:text-6xl bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent"
-                        >
-                          Expertise
-                        </motion.h2>
+            <div className="bg-primary-600 min-h-[400px] rounded-tl-[10rem] rounded-br-[10rem]">
+              <div className="py-8 pb-20">
+                <div>
+                  <div className="mx-auto bg-gradient-to-l">
+                    <div className="container mx-auto flex w-full flex-col items-center justify-center">
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="mt-10" id="experience">
+                          <motion.h2
+                            initial={{ opacity: 0, y: 100 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{
+                              delay: 0.3,
+                              duration: 0.8,
+                              ease: "easeInOut",
+                            }}
+                            className="bg-gradient-to-br from-slate-300 to-slate-500 bg-clip-text py-4 text-center text-4xl font-medium tracking-tight text-transparent lg:text-6xl"
+                          >
+                            Expertise
+                          </motion.h2>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  <ExpertiseCard cards={EXPERTISE_CARDS} />
                 </div>
-                <ExpertiseCard cards={expertiseCards} />
               </div>
-            </div>
             </div>
           </div>
           <div>
             <div>
               <div className="container mx-auto pt-16">
-              <div className="mx-auto">
-                  <div className="mx-auto container w-full flex flex-col justify-center items-center">
-                    <div className="flex justify-center items-center flex-col">
+                <div className="mx-auto">
+                  <div className="container mx-auto flex w-full flex-col items-center justify-center">
+                    <div className="flex flex-col items-center justify-center">
                       <div className="mt-10" id="certifications">
                         <motion.h2
                           initial={{ opacity: 0, y: 100 }}
@@ -333,7 +322,7 @@ export default function Page() {
                             duration: 0.8,
                             ease: "easeInOut",
                           }}
-                          className="lg:text-6xl bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent"
+                          className="bg-gradient-to-br from-slate-300 to-slate-500 bg-clip-text py-4 text-center text-4xl font-medium tracking-tight text-transparent lg:text-6xl"
                         >
                           Certifications
                         </motion.h2>
@@ -341,90 +330,106 @@ export default function Page() {
                     </div>
                   </div>
                 </div>
-                <div className="xl:py-8 lg:py-16 md:py-16 sm:py-16 px-15 flex flex-wrap items-center justify-center">
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/aws_certified_sol_arch_pro.png" 
-                    alt="AWS Certified Solutions Architect Professional"
-                    width={150}
-                    height={100} 
+                <div className="flex flex-wrap items-center justify-center px-15 sm:py-16 md:py-16 lg:py-16 xl:py-8">
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/aws_certified_sol_arch_pro.png"
+                      alt="AWS Certified Solutions Architect Professional"
+                      width={150}
+                      height={100}
                     />
                   </div>
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/aws_certified_ml_engineer_associate.png" 
-                    alt="AWS Certified Machine Learning Engineer Associate"
-                    width={150}
-                    height={100} 
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/aws_certified_ml_engineer_associate.png"
+                      alt="AWS Certified Machine Learning Engineer Associate"
+                      width={150}
+                      height={100}
                     />
                   </div>
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/terraform_cert.png" 
-                    alt="Terraform certificate"
-                    width={150}
-                    height={100}  
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/terraform_cert.png"
+                      alt="Terraform certificate"
+                      width={150}
+                      height={100}
                     />
                   </div>
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/redhat_openshift_administration.png" 
-                    width={150}
-                    height={100} 
-                    alt="RedHat OpenShift Administrator" 
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/redhat_openshift_administration.png"
+                      width={150}
+                      height={100}
+                      alt="RedHat OpenShift Administrator"
                     />
                   </div>
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/ckad_cert.png" 
-                    alt="Certified Kubernetes Application Developer" 
-                    width={150}
-                    height={100} 
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/ckad_cert.png"
+                      alt="Certified Kubernetes Application Developer"
+                      width={150}
+                      height={100}
                     />
                   </div>
-                  <div className={`w-6/12 xl:w-[10rem] lg:w-1/4 md:w-1/4 flex justify-center xl:pb-10 pb-16 items-center  ${hoverEffectClasses}`}>
-                    <Image 
-                    src="/oracle_java_8_prof_cert.png" 
-                    alt="Certified Java Professional" 
-                    width={150}
-                    height={100} 
+                  <div
+                    className={`flex w-6/12 items-center justify-center pb-16 md:w-1/4 lg:w-1/4 xl:w-[10rem] xl:pb-10 ${hoverEffectClasses}`}
+                  >
+                    <Image
+                      src="/oracle_java_8_prof_cert.png"
+                      alt="Certified Java Professional"
+                      width={150}
+                      height={100}
                     />
                   </div>
                 </div>
                 <Parallax
-            blur={{ min: -15, max: 15 }}
-            bgImageAlt="University Degree"
-            strength={400}
-          >
-        <div className="mb-48 min-h-[300px] flex flex-col justify-center items-center" id="education">
-          <div className="p-8 rounded-lg">
-            <motion.h2
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.4,
-                duration: 0.8,
-                ease: "easeInOut",
-              }}
-              className="lg:text-6xl bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent"
-            >
-              Education
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: 0.5,
-                duration: 0.8,
-                ease: "easeInOut",
-              }}
-              className="mt-20 text-center text-shadow text-glow-white text-4xl font-medium tracking-tight"
-            >
-              Engineer&apos;s degree in Informatics from Technical University of Kosice 
-            </motion.p>
-          </div>
-        </div>
-        </Parallax>
+                  blur={{ min: -15, max: 15 }}
+                  bgImageAlt="University Degree"
+                  strength={400}
+                >
+                  <div
+                    className="mb-48 flex min-h-[300px] flex-col items-center justify-center"
+                    id="education"
+                  >
+                    <div className="rounded-lg p-8">
+                      <motion.h2
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.4,
+                          duration: 0.8,
+                          ease: "easeInOut",
+                        }}
+                        className="bg-gradient-to-br from-slate-300 to-slate-500 bg-clip-text py-4 text-center text-4xl font-medium tracking-tight text-transparent lg:text-6xl"
+                      >
+                        Education
+                      </motion.h2>
+                      <motion.p
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.5,
+                          duration: 0.8,
+                          ease: "easeInOut",
+                        }}
+                        className="text-shadow text-glow-white mt-20 text-center text-4xl font-medium tracking-tight"
+                      >
+                        Engineer&apos;s degree in Informatics from Technical
+                        University of Kosice
+                      </motion.p>
+                    </div>
+                  </div>
+                </Parallax>
               </div>
             </div>
           </div>

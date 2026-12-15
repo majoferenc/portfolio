@@ -7,7 +7,7 @@ export const HoverEffect = ({
   items,
   className,
 }: {
-  items: {
+  items: readonly {
     title: string;
     description: string;
     experience: string;
@@ -19,26 +19,26 @@ export const HoverEffect = ({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 p-10",
-        className
+        "grid grid-cols-1 p-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4",
+        className,
       )}
     >
       {items.map((item, idx) => (
         <Link
           href={item?.experience}
           key={item?.experience}
-          className="relative group block p-2 h-full w-full mask-b-from-80% mask-b-to-100%"
+          className="group relative block h-full w-full mask-b-from-80% mask-b-to-100% p-2"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-              className="md:w-1/2 flex justify-center"
-              initial={{ opacity: 0, scale: 0.95, x: 48 }}
-              whileInView={{ opacity: 1, scale: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.73, delay: 0.19, ease: 'easeOut' }}
+                className="flex justify-center md:w-1/2"
+                initial={{ opacity: 0, scale: 0.95, x: 48 }}
+                whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.73, delay: 0.19, ease: "easeOut" }}
               />
             )}
           </AnimatePresence>
@@ -66,8 +66,8 @@ export const Card = ({
   return (
     <div
       className={cn(
-        `light:bg-neutral-200 rounded-2xl shadow-2xl h-full w-full p-4 overflow-hidden dark:bg-neutral-800 border border-transparent dark:border-white/[0.2] group-hover:border-slate-700 relative z-20 ${hoverEffectClasses}`,
-        className
+        `light:bg-neutral-200 relative z-20 h-full w-full overflow-hidden rounded-2xl border border-transparent p-4 shadow-2xl group-hover:border-slate-700 dark:border-white/[0.2] dark:bg-neutral-800 ${hoverEffectClasses}`,
+        className,
       )}
     >
       <div className="relative z-50">
@@ -84,7 +84,12 @@ export const CardTitle = ({
   children: React.ReactNode;
 }) => {
   return (
-    <h4 className={cn("dark:text-zinc-100 font-bold tracking-wide mt-4", className)}>
+    <h4
+      className={cn(
+        "mt-4 font-bold tracking-wide dark:text-zinc-100",
+        className,
+      )}
+    >
       {children}
     </h4>
   );
@@ -99,8 +104,8 @@ export const CardDescription = ({
   return (
     <p
       className={cn(
-        "mt-8 text-zinc-400 tracking-wide leading-relaxed text-sm light:text-black",
-        className
+        "light:text-black mt-8 text-sm leading-relaxed tracking-wide text-zinc-400",
+        className,
       )}
     >
       {children}

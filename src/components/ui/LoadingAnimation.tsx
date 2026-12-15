@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 
 export const LoadingAnimation = () => {
   return (
@@ -8,20 +8,20 @@ export const LoadingAnimation = () => {
         {[0, 1, 2, 3].map((index) => (
           <motion.span
             key={index}
-            className="absolute inline-block w-4 h-4 bg-purple-500 rounded-full"
+            className="absolute inline-block h-4 w-4 rounded-full bg-purple-500"
             animate={{
               scale: [1, 1.5, 1],
-              opacity: [1, 0.5, 1]
+              opacity: [1, 0.5, 1],
             }}
             transition={{
               duration: 1.2,
               repeat: Infinity,
               repeatType: "loop",
               delay: index * 0.2,
-              ease: "easeInOut"
+              ease: "easeInOut",
             }}
             style={{
-              left: `${index * 12}px`
+              left: `${index * 12}px`,
             }}
           />
         ))}

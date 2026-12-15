@@ -16,10 +16,7 @@ interface QueryPaginationProps {
   className?: string;
 }
 
-function PaginationComponent({
-  totalPages,
-  className,
-}: QueryPaginationProps) {
+function PaginationComponent({ totalPages, className }: QueryPaginationProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -81,10 +78,10 @@ export function QueryPagination(props: QueryPaginationProps) {
 // Simple skeleton loader for the pagination
 function PaginationSkeleton() {
   return (
-    <div className="h-10 w-full flex justify-center items-center gap-2">
-      <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
-      <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
-      <div className="h-8 w-8 bg-gray-200 rounded animate-pulse" />
+    <div className="flex h-10 w-full items-center justify-center gap-2">
+      <div className="h-8 w-8 animate-pulse rounded bg-gray-200" />
+      <div className="h-8 w-8 animate-pulse rounded bg-gray-200" />
+      <div className="h-8 w-8 animate-pulse rounded bg-gray-200" />
     </div>
   );
 }

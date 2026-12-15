@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 interface Card {
   number: number;
@@ -8,89 +9,78 @@ interface Card {
 }
 
 interface ByTheNumbersCardProps {
-  cards: Card[];
+  cards: readonly Card[];
 }
 
 export function ByTheNumbersCard({ cards }: ByTheNumbersCardProps) {
   const [animatedNumbers, setAnimatedNumbers] = useState<number[]>(() =>
-    Array(cards.length).fill(0)
+    Array(cards.length).fill(0),
   );
-  const [hasAnimated, setHasAnimated] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Function to check if the element is in the viewport
-  const isInViewport = (element: HTMLElement | null) => {
-    if (!element) return false;
-    const rect = element.getBoundingClientRect();
-    return (
-      rect.top >= 0 &&
-      rect.left >= 0 &&
-      rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-      rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-  };
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!hasAnimated && isInViewport(containerRef.current)) {
-        startAnimation();
-        setHasAnimated(true); // To prevent re-animation
+    const container = containerRef.current;
+    if (!container) return;
+
+    let animationFrame = 0;
+
+    const startAnimation = () => {
+      if (prefersReducedMotion) {
+        setAnimatedNumbers(cards.map(({ number }) => number));
+        return;
       }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleScroll); // In case the user resizes the window
+      const duration = 1400;
+      const startedAt = performance.now();
 
-    // Cleanup event listeners
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, [hasAnimated]);
+      const animate = (timestamp: number) => {
+        const progress = Math.min((timestamp - startedAt) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-  const startAnimation = () => {
-    cards.forEach((card, index) => {
-      const end = card.number;
-      const duration = 2000; // Animation duration in milliseconds
-      const frameRate = 1000 / 60; // 60 frames per second
-      const totalFrames = Math.round(duration / frameRate);
-      let currentFrame = 0;
+        setAnimatedNumbers(
+          cards.map(({ number }) => Math.floor(easedProgress * number)),
+        );
 
-      const animate = () => {
-        currentFrame++;
-        const progress = Math.min(currentFrame / totalFrames, 1);
-        const currentNumber = Math.floor(progress * end);
-
-        setAnimatedNumbers((prevNumbers) => {
-          const updatedNumbers = [...prevNumbers];
-          updatedNumbers[index] = currentNumber;
-          return updatedNumbers;
-        });
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        }
+        if (progress < 1) animationFrame = requestAnimationFrame(animate);
       };
 
-      requestAnimationFrame(animate);
-    });
-  };
+      animationFrame = requestAnimationFrame(animate);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          startAnimation();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [cards, prefersReducedMotion]);
 
   return (
     <div
       ref={containerRef}
-      className="mx-auto container md:-mt-28 -mt-20 flex justify-center items-center"
+      className="container mx-auto -mt-20 flex items-center justify-center md:-mt-28"
     >
-      <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-2 gap-x-2 gap-y-2 lg:gap-x-6 md:gap-x-6 md:gap-y-6">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-2 md:grid-cols-2 md:gap-x-6 md:gap-y-6 lg:grid-cols-4 lg:gap-x-6">
         {cards.map((card, index) => (
           <div
-            key={index}
-            className="flex justify-center flex-col items-center w-36 h-36 md:w-44 md:h-48 lg:w-56 lg:h-56 bg-white shadow rounded-2xl"
+            key={card.text}
+            className="flex h-36 w-36 flex-col items-center justify-center rounded-2xl bg-white shadow md:h-48 md:w-44 lg:h-56 lg:w-56"
           >
-            <h2 className="lg:text-5xl md:text-4xl text-2xl font-extrabold leading-10 text-center text-gray-800">
+            <h2 className="text-center text-2xl leading-10 font-extrabold text-gray-800 md:text-4xl lg:text-5xl">
               {animatedNumbers[index]}
             </h2>
-            <p className="mt-4 text-sm md:text-base lg:text-lg leading-none text-center text-gray-600">
+            <p className="mt-4 text-center text-sm leading-none text-gray-600 md:text-base lg:text-lg">
               {card.text}
             </p>
           </div>

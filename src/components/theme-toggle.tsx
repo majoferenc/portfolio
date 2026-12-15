@@ -10,26 +10,34 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
+const subscribe = () => () => undefined;
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  if (!mounted) return null; // or a skeleton
+  const mounted = React.useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  if (!mounted) return null;
 
   const isDark = theme === "dark";
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="w-8 h-8 relative">
+        <Button variant="ghost" size="icon" className="relative h-8 w-8">
           <Sun
             className={`h-[1.2rem] w-[1.2rem] transition-all ${
-              isDark ? "-rotate-90 scale-0" : "rotate-0 scale-100"
+              isDark ? "scale-0 -rotate-90" : "scale-100 rotate-0"
             } text-white`}
           />
           <Moon
             className={`absolute h-[1.2rem] w-[1.2rem] transition-all ${
-              isDark ? "rotate-0 scale-100" : "rotate-90 scale-0"
+              isDark ? "scale-100 rotate-0" : "scale-0 rotate-90"
             } text-white`}
           />
           <span className="sr-only">Toggle theme</span>
@@ -37,17 +45,26 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <div className="bg-stone-700/50">
-          <DropdownMenuItem onClick={() => setTheme("light")} className="flex items-center gap-2">
+          <DropdownMenuItem
+            onClick={() => setTheme("light")}
+            className="flex items-center gap-2"
+          >
             <Sun className="h-4 w-4 text-white" />
             <span className="text-white">Light</span>
             {theme === "light" && <CheckDot />}
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setTheme("dark")} className="flex items-center gap-2">
+          <DropdownMenuItem
+            onClick={() => setTheme("dark")}
+            className="flex items-center gap-2"
+          >
             <Moon className="h-4 w-4 text-white" />
             <span className="text-white">Dark</span>
             {theme === "dark" && <CheckDot />}
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setTheme("system")} className="flex items-center gap-2">
+          <DropdownMenuItem
+            onClick={() => setTheme("system")}
+            className="flex items-center gap-2"
+          >
             <LaptopIcon className="h-4 w-4 text-white" />
             <span className="text-white">System</span>
             {theme === "system" && <CheckDot />}

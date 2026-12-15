@@ -35,7 +35,7 @@ export function Sidebar() {
         element.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      window.location.href = url;
+      window.location.assign(url);
     }
     closeSidebar();
   };
@@ -46,7 +46,7 @@ export function Sidebar() {
         <>
           {/* Overlay */}
           <motion.div
-            className="fixed inset-0 bg-black/50 z-40"
+            className="fixed inset-0 z-40 bg-black/50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -55,7 +55,7 @@ export function Sidebar() {
 
           {/* Sidebar */}
           <motion.aside
-            className="fixed top-0 right-0 w-64 h-full bg-stone-900 text-white z-50 p-6 flex flex-col gap-6"
+            className="fixed top-0 right-0 z-50 flex h-full w-64 flex-col gap-6 bg-stone-900 p-6 text-white"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -63,23 +63,22 @@ export function Sidebar() {
           >
             <h2 className="text-lg font-bold">Menu</h2>
 
-        
             {/* Section Links */}
             <div className="flex flex-col gap-3">
-            {location === "/" &&
-              sectionLinks.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.url}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.url);
-                  }}
-                  className="hover:text-primary transition-colors"
-                >
-                  {item.title}
-                </a>
-              ))}
+              {location === "/" &&
+                sectionLinks.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.url);
+                    }}
+                    className="hover:text-primary transition-colors"
+                  >
+                    {item.title}
+                  </a>
+                ))}
             </div>
 
             <hr className="border-gray-700" />

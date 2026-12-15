@@ -22,7 +22,7 @@ export function TableOfContents({
 
   return (
     <div className={cn("space-y-2", className)}>
-      <p className="font-medium text-sm">On this page</p>
+      <p className="text-sm font-medium">On this page</p>
       <ul className="space-y-2 text-sm">
         {items.map((item) => (
           <li key={item.slug}>
@@ -32,7 +32,7 @@ export function TableOfContents({
                 "text-muted-foreground hover:text-foreground transition-colors",
                 {
                   "text-foreground font-medium": activeItem === item.slug,
-                }
+                },
               )}
             >
               {item.title}

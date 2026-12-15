@@ -10,14 +10,14 @@ const components = {
   Image,
   pre: (props: any) => {
     const child = props.children;
-    
+
     const extractTextContent = (node: any): string => {
-      if (typeof node === 'string') return node;
-      if (typeof node === 'number') return String(node);
+      if (typeof node === "string") return node;
+      if (typeof node === "number") return String(node);
       if (Array.isArray(node)) {
-        return node.map(extractTextContent).join('');
+        return node.map(extractTextContent).join("");
       }
-      if (node && typeof node === 'object') {
+      if (node && typeof node === "object") {
         if (node.props?.children) {
           return extractTextContent(node.props.children);
         }
@@ -25,14 +25,14 @@ const components = {
           return extractTextContent(node.children);
         }
       }
-      return '';
+      return "";
     };
-    
+
     const codeContent = extractTextContent(
-      child?.props?.children || child || props.children
+      child?.props?.children || child || props.children,
     );
-    const language = 
-      child?.props?.className?.replace(/^language-/, '') || 'text';
+    const language =
+      child?.props?.className?.replace(/^language-/, "") || "text";
 
     return <CodeBlock code={codeContent} language={language} />;
   },

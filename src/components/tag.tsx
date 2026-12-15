@@ -10,7 +10,7 @@ export function Tag({ tag, current, count }: TagProps) {
     <div
       className={badgeVariants({
         variant: current ? "default" : "secondary",
-        className: "no-underline rounded-md",
+        className: "rounded-md no-underline",
       })}
     >
       {tag} {count ? `(${count})` : null}
