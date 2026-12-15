@@ -13,7 +13,13 @@ interface ZoomableImageProps {
   className?: string;
 }
 
-export function ZoomableImage({ src, alt, width, height, className }: ZoomableImageProps) {
+export function ZoomableImage({
+  src,
+  alt,
+  width,
+  height,
+  className,
+}: ZoomableImageProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -26,20 +32,20 @@ export function ZoomableImage({ src, alt, width, height, className }: ZoomableIm
         height={height || 600}
         className={cn(
           "cursor-zoom-in rounded-lg transition-transform hover:scale-[1.02]",
-          className
+          className,
         )}
         onClick={() => setIsOpen(true)}
       />
 
       {/* Dialog Modal */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="w-[80vw] max-w-[90vh] max-h-[90vh] flex justify-center items-center">
-          <div className="relative w-[80vw] h-[80vh]">
+        <DialogContent className="flex max-h-[90vh] w-[80vw] max-w-[90vh] items-center justify-center">
+          <div className="relative h-[80vh] w-[80vw]">
             <Image
               src={src || "/placeholder.svg"}
               alt={alt}
               fill
-              className="object-contain rounded-lg"
+              className="rounded-lg object-contain"
               sizes="(max-width: 768px) 100vw, 80vw"
               priority
             />

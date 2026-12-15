@@ -1,52 +1,58 @@
 "use client";
 
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import { MutableRefObject, useRef } from "react";
+import type { InputHTMLAttributes } from "react";
 
-const Input = (props: any) => {
-  const {
-    id,
-    wrapperClassName = "",
-    placeholder = "",
-    label = "",
-    type = "text",
-    error = false,
-    errorText = "",
-    required = false,
-    ...rest
-  } = props;
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  error?: boolean;
+  errorText?: string;
+  label?: string;
+  wrapperClassName?: string;
+}
 
-  const inputRef = useRef() as MutableRefObject<HTMLDivElement>;
+export default function Input({
+  id,
+  wrapperClassName = "",
+  placeholder = "",
+  label = "",
+  type = "text",
+  error = false,
+  errorText = "",
+  required = false,
+  ...rest
+}: InputProps) {
+  const errorId = errorText && id ? `${id}-error` : undefined;
 
   return (
     <div className={wrapperClassName}>
       <div
-        aria-hidden="true"
         className={`border transition duration-150 ease-in-out ${
           error
-            ? "focus-within:border-red border-red"
-            : "focus-within:border-primary border-gray-gray4"
+            ? "border-red focus-within:border-red"
+            : "border-gray-gray4 focus-within:border-primary"
         }`}
-        onClick={() => inputRef.current.focus()}
       >
         <label
           htmlFor={id}
-          className="text-xs text-primary font-light placeholder-gray-gray4 px-2 pt-1.5"
+          className="text-primary placeholder-gray-gray4 px-2 pt-1.5 text-xs font-light"
         >
           {label} {required && <span className="text-red">*</span>}
         </label>
         <input
-          ref={inputRef}
-          type={type}
-          className="w-full px-2 pb-1.5 text-primary outline-none text-base font-light rounded-md"
+          aria-describedby={errorId}
+          aria-invalid={error || undefined}
+          className="text-primary w-full rounded-md px-2 pb-1.5 text-base font-light outline-none"
           id={id}
           placeholder={placeholder}
+          required={required}
+          type={type}
           {...rest}
         />
       </div>
-      {errorText && <p className="text-xs pl-2  text-red mb-4">{errorText}</p>}
+      {errorText && (
+        <p id={errorId} className="text-red mb-4 pl-2 text-xs">
+          {errorText}
+        </p>
+      )}
     </div>
   );
-};
-
-export default Input;
+}

@@ -51,8 +51,8 @@ export function getReadingTime(content: string) {
 
 export function getTableOfContents(markdown: string) {
   // Remove YAML front matter if it exists
-  if (markdown.startsWith('---')) {
-    const frontMatterEnd = markdown.indexOf('---', 3);
+  if (markdown.startsWith("---")) {
+    const frontMatterEnd = markdown.indexOf("---", 3);
     if (frontMatterEnd !== -1) {
       markdown = markdown.slice(frontMatterEnd + 3);
     }
@@ -70,19 +70,18 @@ export function getTableOfContents(markdown: string) {
       let title = match[2].trim();
 
       // Remove markdown emphasis markers (e.g., **)
-      title = title.replace(/\*\*/g, '');
+      title = title.replace(/\*\*/g, "");
 
       // Create a slug from the title
       const slug = title
         .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^\w-]+/g, '');
+        .replace(/\s+/g, "-")
+        .replace(/[^\w-]+/g, "");
 
       return { title, slug };
     })
     .filter(Boolean);
 }
-
 
 export function countWords(content: string): number {
   return content.trim().split(/\s+/).length;

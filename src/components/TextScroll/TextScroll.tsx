@@ -1,14 +1,8 @@
 import React, { useRef, useEffect } from "react";
-import {
-  motion,
-  useSpring,
-  useTransform,
-  MotionValue
-} from "framer-motion";
+import { motion, useSpring, useTransform, MotionValue } from "framer-motion";
 import normalizeWheel from "normalize-wheel";
 import { useRafLoop } from "react-use";
 import { useWindowSize } from "@react-hook/window-size";
-
 
 type MarqueeItemProps = {
   children: React.ReactNode;
@@ -53,12 +47,11 @@ const MarqueeItem: React.FC<MarqueeItemProps> = (props) => {
     setX();
   };
 
-    /* eslint-disable @typescript-eslint/no-unused-vars */
-  const [_, loopStart] = useRafLoop(loop, false);
+  const [, loopStart] = useRafLoop(loop, false);
 
   useEffect(() => {
     loopStart();
-  }, []);
+  }, [loopStart]);
 
   return (
     <motion.div className="item" ref={itemRef}>
@@ -76,12 +69,7 @@ type MarqueeProps = {
 };
 
 export const TextScroll: React.FC<MarqueeProps> = (props) => {
-  const {
-    speed = 1,
-    threshold = 0.014,
-    wheelFactor = 1.8,
-    children
-  } = props;
+  const { speed = 1, threshold = 0.014, wheelFactor = 1.8, children } = props;
 
   const marqueeRef = useRef<HTMLDivElement>(null);
   const slowDown = useRef(false);
@@ -93,18 +81,18 @@ export const TextScroll: React.FC<MarqueeProps> = (props) => {
   const speedSpring = useSpring(speed, {
     damping: 40,
     stiffness: 90,
-    mass: 5
+    mass: 5,
   });
 
   const opacity = useTransform(
     speedSpring,
     [-wWidth * 0.05, 0, wWidth * 0.05],
-    [1, 0, 1]
+    [1, 0, 1],
   );
   const skewX = useTransform(
     speedSpring,
     [-wWidth * 0.05, 0, wWidth * 0.05],
-    [1, 0, 1]
+    [1, 0, 1],
   );
 
   const handleOnWheel = (e: React.WheelEvent<HTMLDivElement> | undefined) => {

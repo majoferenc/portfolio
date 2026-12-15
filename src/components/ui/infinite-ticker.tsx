@@ -1,8 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
 interface TechItem {
   id: string;
@@ -11,92 +9,53 @@ interface TechItem {
 }
 
 interface InfiniteTechTickerProps {
-  items: TechItem[];
+  items: readonly TechItem[];
   speed?: number;
 }
 
 export function InfiniteTechTicker({
   items,
-  speed = 25 // seconds to complete one loop
+  speed = 25,
 }: InfiniteTechTickerProps) {
-  // Duplicate items to create seamless loop
   const tickerItems = [...items, ...items];
-  const [width, setWidth] = useState(0);
-  const tickerRef = useRef<HTMLDivElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Calculate total width on mount and window resize
-  useEffect(() => {
-    const calculateWidth = () => {
-      if (tickerRef.current) {
-        setWidth(tickerRef.current.scrollWidth / 2);
-      }
-    };
-
-    // Slight delay to ensure all images have loaded
-    const timer = setTimeout(() => {
-      calculateWidth();
-      setIsLoaded(true);
-    }, 500);
-
-    window.addEventListener("resize", calculateWidth);
-
-    return () => {
-      window.removeEventListener("resize", calculateWidth);
-      clearTimeout(timer);
-    };
-  }, [items]);
 
   return (
     <div className="relative w-full overflow-hidden sm:py-8">
-      <div className="w-full max-w-7xl mx-auto overflow-hidden">
-        <motion.div
-          ref={tickerRef}
-          className="flex items-center"
-          animate={
-            isLoaded
-              ? {
-                  x: -width
-                }
-              : { x: 0 }
-          }
-          transition={
-            isLoaded
-              ? {
-                  repeat: Infinity,
-                  ease: "linear",
-                  duration: speed,
-                  repeatType: "loop"
-                }
-              : { duration: 0 }
-          }
+      <div className="mx-auto w-full max-w-7xl overflow-hidden">
+        <div
+          className="animate-tech-ticker flex w-max items-center motion-reduce:animate-none"
+          style={{ animationDuration: `${speed}s` }}
         >
-          {tickerItems.map((item, i) => (
-            <div
-              key={`${item.id}-${i}`}
-              className="flex flex-col items-center px-4 flex-shrink-0"
-            >
-              <div className="relative bg-zinc-800/30 rounded-lg p-3 flex items-center h-14 dark:shadow-[0_2px_8px_rgba(0,0,0,0.4),0_8px_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.1)] border border-zinc-700/50 backdrop-blur-sm overflow-hidden">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br dark:from-white/20 dark:via-white/5 dark:o-transparent rounded-full blur-xl translate-x-6 -translate-y-6" />
-                <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-br dark:from-white/30 dark:via-white/10 to-transparent rounded-full blur-sm translate-x-2 -translate-y-2" />
+          {tickerItems.map((item, index) => {
+            const isDuplicate = index >= items.length;
 
-                <div className="relative w-7 h-7 mr-3 flex items-center justify-center z-10">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    width={28}
-                    height={28}
-                    className="object-contain"
-                    unoptimized
-                  />
+            return (
+              <div
+                aria-hidden={isDuplicate || undefined}
+                key={`${item.id}-${index}`}
+                className="flex shrink-0 flex-col items-center px-4"
+              >
+                <div className="relative flex h-14 items-center overflow-hidden rounded-lg border border-zinc-700/50 bg-zinc-800/30 p-3 backdrop-blur-sm dark:shadow-[0_2px_8px_rgba(0,0,0,0.4),0_8px_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.1)]">
+                  <div className="dark:o-transparent absolute top-0 right-0 h-16 w-16 translate-x-6 -translate-y-6 rounded-full bg-gradient-to-br blur-xl dark:from-white/20 dark:via-white/5" />
+                  <div className="absolute top-0 right-0 h-8 w-8 translate-x-2 -translate-y-2 rounded-full bg-gradient-to-br to-transparent blur-sm dark:from-white/30 dark:via-white/10" />
+
+                  <div className="relative z-10 mr-3 flex h-7 w-7 items-center justify-center">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="object-contain"
+                    />
+                  </div>
+                  <span className="light:text-white z-10 text-sm font-medium whitespace-nowrap">
+                    {item.name}
+                  </span>
                 </div>
-                <span className="text-sm font-medium whitespace-nowrap z-10 light:text-white">
-                  {item.name}
-                </span>
               </div>
-            </div>
-          ))}
-        </motion.div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

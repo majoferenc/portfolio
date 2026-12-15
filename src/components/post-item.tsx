@@ -19,18 +19,8 @@ export function PostItem({
   tags,
 }: PostItemProps) {
   return (
-
-<article
-  className="flex flex-col gap-3 border-b border-border py-6 
-             max-w-full overflow-hidden transition-all duration-300 
-             hover:bg-muted/30 hover:shadow-sm rounded-lg px-4 -mx-4 sm:mx-0"
->
-    
-      <h2
-        className="text-2xl sm:text-3xl font-bold leading-snug 
-                   hover:text-primary transition-colors duration-300 
-                   break-words"
-      >
+    <article className="border-border hover:bg-muted/30 -mx-4 flex max-w-full flex-col gap-3 overflow-hidden rounded-lg border-b px-4 py-6 transition-all duration-300 hover:shadow-sm sm:mx-0">
+      <h2 className="hover:text-primary text-2xl leading-snug font-bold break-words transition-colors duration-300 sm:text-3xl">
         <Link href={`/${slug}`} className="block">
           {title}
         </Link>
@@ -45,12 +35,12 @@ export function PostItem({
       )}
 
       {description && (
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed break-words">
+        <p className="text-muted-foreground text-base leading-relaxed break-words sm:text-lg">
           {description}
         </p>
       )}
 
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+      <div className="text-muted-foreground flex items-center gap-2 text-sm">
         <Calendar className="h-4 w-4" />
         <time dateTime={date}>{formatDate(date)}</time>
       </div>

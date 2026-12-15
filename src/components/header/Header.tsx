@@ -48,21 +48,20 @@ export function Header() {
         element.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      window.location.href = url;
+      window.location.assign(url);
     }
   };
 
   return (
     <header
-      className={`fixed top-3.5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 rounded-full border border-white/10 backdrop-blur-4xl
-        ${
-          isScrolled
-            ? "h-14 bg-stone-800 w-[95%] max-w-5xl"
-            : "h-14 bg-stone-800/40 scale-95 w-[90%] max-w-4xl shadow-lg"
-        }`}
+      className={`backdrop-blur-4xl fixed top-3.5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/10 transition-all duration-300 ${
+        isScrolled
+          ? "h-14 w-[95%] max-w-5xl bg-stone-800"
+          : "h-14 w-[90%] max-w-4xl scale-95 bg-stone-800/40 shadow-lg"
+      }`}
     >
       <div className="mx-auto h-full px-6">
-        <nav className="flex items-center justify-between h-full">
+        <nav className="flex h-full items-center justify-between">
           {/* Left Section: Logo + Sidebar Button */}
           <div className="flex items-center gap-3">
             {/* Sidebar Toggle Button (Mobile) */}
@@ -76,13 +75,13 @@ export function Header() {
             </Button>
 
             {/* Logo */}
-            <Link href="/" className="font-bold text-base text-white">
+            <Link href="/" className="text-base font-bold text-white">
               Ing. Marian Ferenc
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden items-center gap-6 md:flex">
             {/* Section Links - only on home page */}
             {location === "/" &&
               sectionLinks.map((item) => (
@@ -95,7 +94,7 @@ export function Header() {
                   }}
                   className={`text-sm transition-all duration-300 ${
                     item.url === location
-                      ? "text-white font-semibold"
+                      ? "font-semibold text-white"
                       : "text-gray-300 hover:text-white"
                   }`}
                 >
@@ -104,7 +103,7 @@ export function Header() {
               ))}
 
             {/* Divider */}
-            <span className="w-px h-5 bg-gray-500/50"></span>
+            <span className="h-5 w-px bg-gray-500/50"></span>
 
             {/* Page Links */}
             {pageLinks.map((item) => (
@@ -113,7 +112,7 @@ export function Header() {
                 href={item.url}
                 className={`text-sm transition-all duration-300 ${
                   item.url === location
-                    ? "text-white font-semibold"
+                    ? "font-semibold text-white"
                     : "text-gray-300 hover:text-white"
                 }`}
               >

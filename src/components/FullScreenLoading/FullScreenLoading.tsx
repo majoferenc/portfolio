@@ -3,8 +3,8 @@ import React from "react";
 
 export default function FullScreenLoading() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-600">
-      <span className="text-3xl font-bold flex items-center text-primary-200">
+    <div className="bg-primary-600 fixed inset-0 z-50 flex items-center justify-center">
+      <span className="text-primary-200 flex items-center text-3xl font-bold">
         Loading
         <span className="ml-2 flex">
           <span className="animate-bounce [animation-delay:0ms]">.</span>

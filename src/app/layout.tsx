@@ -1,5 +1,4 @@
-
-import "./globals.scss";
+import "./globals.css";
 import localFont from "next/font/local";
 import { Footer } from "../components/footer/Footer";
 import { WavyBackground } from "../components/WavyBackground/WavyBackground";
@@ -29,13 +28,13 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col neural-grid`}
+        className={`${geistSans.variable} ${geistMono.variable} neural-grid flex min-h-screen flex-col antialiased`}
       >
-          <ThemeProvider defaultTheme="dark" storageKey="theme-mode">
-            <WavyBackground className="absolute inset-0 w-full h-full -z-10" />
-            <ClientWrapper>{children}</ClientWrapper>
-            <Footer />
-          </ThemeProvider>
+        <ThemeProvider defaultTheme="dark" storageKey="theme-mode">
+          <WavyBackground className="absolute inset-0 -z-10 h-full w-full" />
+          <ClientWrapper>{children}</ClientWrapper>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

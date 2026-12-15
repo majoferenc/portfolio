@@ -32,17 +32,18 @@ export function ThemeProvider({
   const [theme, setTheme] = useState<Theme>(defaultTheme);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem(storageKey) as Theme | null;
+    const savedTheme = localStorage.getItem(storageKey);
 
-    if (savedTheme) {
+    if (
+      savedTheme === "dark" ||
+      savedTheme === "light" ||
+      savedTheme === "system"
+    ) {
+      // The persisted preference is only available after server hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme(savedTheme);
-    } else if (defaultTheme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      setTheme(systemTheme);
     }
-  }, [defaultTheme, storageKey]);
+  }, [storageKey]);
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -50,7 +51,8 @@ export function ThemeProvider({
     root.classList.remove("light", "dark");
 
     if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
         ? "dark"
         : "light";
       root.classList.add(systemTheme);
