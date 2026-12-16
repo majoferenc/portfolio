@@ -21,6 +21,23 @@ const opacitySetter = (component: HTMLDivElement | null, duration: number) =>
     component?.classList.add("opacity-100");
   }, duration);
 
+const CAREER_START = {
+  year: 2017,
+  month: 6,
+  day: 1,
+} as const;
+
+function getYearsOfExperience(today = new Date()) {
+  let years = today.getFullYear() - CAREER_START.year;
+  const anniversaryHasPassed =
+    today.getMonth() > CAREER_START.month ||
+    (today.getMonth() === CAREER_START.month &&
+      today.getDate() >= CAREER_START.day);
+
+  if (!anniversaryHasPassed) years -= 1;
+  return Math.max(0, years);
+}
+
 const TECH_ITEMS = [
   { id: "react", name: "React", image: "/React.png" },
   { id: "spring", name: "Spring Boot", image: "/Spring.png" },
@@ -38,8 +55,8 @@ const TECH_ITEMS = [
 const BY_THE_NUMBERS_CARDS = [
   { number: 4, text: "Spoken Languages" },
   { number: 8, text: "Customer facing Projects" },
-  { number: 8, text: "Years of Experience" },
-  { number: 45, text: "Certifications/Badges" },
+  { number: getYearsOfExperience(), text: "Years of Experience" },
+  { number: 59, text: "Certifications/Badges" },
 ] as const;
 
 const EXPERTISE_CARDS = [
