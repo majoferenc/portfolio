@@ -7,24 +7,51 @@ export const HorizontalScrollCarousel = () => {
   const CARD_GAP = 16;
 
   const cardRef = useRef<HTMLDivElement>(null);
-  const [cardWidth, setCardWidth] = useState(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [metrics, setMetrics] = useState({
+    step: 0,
+    maxScroll: 0,
+    maxIndex: 0,
+  });
 
   useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!card || !viewport || !track) return;
 
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry) setCardWidth(entry.contentRect.width);
-    });
+    const measure = () => {
+      const step = card.offsetWidth + CARD_GAP;
+      const maxScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const maxIndex = step > 0 ? Math.ceil(maxScroll / step) : 0;
 
+      setMetrics((current) => {
+        if (
+          current.step === step &&
+          current.maxScroll === maxScroll &&
+          current.maxIndex === maxIndex
+        ) {
+          return current;
+        }
+
+        return { step, maxScroll, maxIndex };
+      });
+      setCurrentIndex((index) => Math.min(index, maxIndex));
+    };
+
+    const observer = new ResizeObserver(measure);
     observer.observe(card);
+    observer.observe(viewport);
+    observer.observe(track);
+
     return () => observer.disconnect();
   }, []);
 
-  const translateX = -currentIndex * (cardWidth + CARD_GAP);
+  const translateX = -Math.min(currentIndex * metrics.step, metrics.maxScroll);
 
   const handleNext = () => {
-    setCurrentIndex((index) => Math.min(index + 1, cards.length - 1));
+    setCurrentIndex((index) => Math.min(index + 1, metrics.maxIndex));
   };
 
   const handlePrev = () => {
@@ -48,6 +75,7 @@ export const HorizontalScrollCarousel = () => {
 
       <div className="relative flex items-center justify-center">
         <button
+          type="button"
           aria-label="Previous project"
           onClick={handlePrev}
           disabled={currentIndex === 0}
@@ -56,8 +84,9 @@ export const HorizontalScrollCarousel = () => {
           ◀
         </button>
 
-        <div className="mx-10 overflow-hidden">
+        <div ref={viewportRef} className="mx-10 overflow-hidden">
           <div
+            ref={trackRef}
             className="flex will-change-transform motion-reduce:transition-none"
             style={{
               gap: CARD_GAP,
@@ -76,9 +105,10 @@ export const HorizontalScrollCarousel = () => {
         </div>
 
         <button
+          type="button"
           aria-label="Next project"
           onClick={handleNext}
-          disabled={currentIndex === cards.length - 1}
+          disabled={metrics.maxIndex === 0 || currentIndex >= metrics.maxIndex}
           className="absolute right-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black disabled:opacity-50"
         >
           ▶
@@ -101,7 +131,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(({ card }, ref) => {
   return (
     <div
       ref={ref}
-      className="group relative mb-10 h-[50vh] min-w-[calc(100vw-5rem)] overflow-hidden bg-neutral-200 p-10 sm:min-w-[450px]"
+      className="group relative mb-10 h-[50vh] min-w-[calc(100vw-5rem)] shrink-0 overflow-hidden bg-neutral-200 p-10 sm:min-w-[450px]"
     >
       <Image
         src={card.url}
