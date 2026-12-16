@@ -230,16 +230,26 @@ export default function Page() {
               </div>
               {/* Photo container */}
               <div className="flex items-center justify-center">
-                <Image
-                  src="/IMG_2255.png"
-                  width={320}
-                  height={320}
-                  sizes="(min-width: 768px) 320px, 160px"
-                  className="h-auto w-40 rounded-tr-lg md:ml-0 md:w-80"
-                  alt="Me"
-                  loading="eager"
-                  fetchPriority="high"
-                />
+                <div className="relative h-44 w-44 overflow-hidden rounded-full border border-white/15 bg-black/20 shadow-[0_12px_40px_rgba(0,0,0,0.35)] md:h-[32rem] md:w-64 md:rounded-3xl md:border-white/10">
+                  <picture className="block h-full w-full">
+                    <source
+                      media="(max-width: 767px)"
+                      srcSet="/me-full-body-shot.jpeg"
+                      type="image/jpeg"
+                    />
+                    {}
+                    <img
+                      src="/me-face-shot.jpeg"
+                      alt="Portrait of Marián Ferenc"
+                      width={646}
+                      height={1260}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center md:object-contain"
+                    />
+                  </picture>
+                </div>
               </div>
             </div>
             {/* Tech Stack Section */}
