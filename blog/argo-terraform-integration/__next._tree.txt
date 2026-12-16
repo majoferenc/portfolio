@@ -5,4 +5,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"c","k":"argo-terraform-integration","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":96,"c":"$Q2"}]]
-0:{"b":"0PSF8K-vjUXtWJX68gzfo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"4NfdNt6QkboWMrjCgPm9K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
