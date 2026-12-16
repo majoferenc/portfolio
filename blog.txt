@@ -1,22 +1,30 @@
 1:"$Sreact.fragment"
-2:I[27423,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js"],"ThemeProvider"]
-3:I[31080,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js"],"WavyBackground"]
-4:I[37196,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js"],"default"]
-5:I[39756,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"default"]
-6:I[37457,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"default"]
-7:I[29306,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js","/_next/static/chunks/64f54b9562f6597b.js"],"default"]
-8:I[24415,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js"],"Footer"]
-a:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
-b:"$Sreact.suspense"
-d:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"ViewportBoundary"]
-f:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"MetadataBoundary"]
-11:I[68027,[],"default"]
-:HL["/_next/static/chunks/57dacccb0e5ac45e.css","style"]
-:HL["/_next/static/media/GeistMonoVF-s.p.2cee7d16.woff","font",{"crossOrigin":"","type":"font/woff"}]
-:HL["/_next/static/media/GeistVF-s.p.4c3c0b96.woff","font",{"crossOrigin":"","type":"font/woff"}]
-0:{"P":null,"b":"Ig8Nqz2REekVWJfpMk1qJ","c":["","blog"],"q":"","i":false,"f":[[["",{"children":["blog",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/57dacccb0e5ac45e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/d8674ea6f9e41414.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/33d9c0c0b8c2a097.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/80e392c6d1303c65.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/ed2ffe6feb7f3cf6.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/4530abaaf272c463.js","async":true,"nonce":"$undefined"}],["$","script","script-5",{"src":"/_next/static/chunks/4954f07e7ecfb4a1.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-theme":"dark","children":["$","body",null,{"className":"geistsans_47a3c9f1-module__MCSGAW__variable geistmono_cfbefb1d-module__fDTvyq__variable antialiased min-h-screen flex flex-col neural-grid","children":["$","$L2",null,{"defaultTheme":"dark","storageKey":"theme-mode","children":[["$","$L3",null,{"className":"absolute inset-0 w-full h-full -z-10"}],["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L7",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}]]}]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L9",[["$","script","script-0",{"src":"/_next/static/chunks/191baeb662ac3658.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],{},null,false,false]},null,false,false]},null,false,false],["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$@e"}],["$","div",null,{"hidden":true,"children":["$","$Lf",null,{"children":["$","$b",null,{"name":"Next.Metadata","children":"$@10"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$11",[]],"S":true}
-12:I[20906,["/_next/static/chunks/d8674ea6f9e41414.js","/_next/static/chunks/33d9c0c0b8c2a097.js","/_next/static/chunks/80e392c6d1303c65.js","/_next/static/chunks/ed2ffe6feb7f3cf6.js","/_next/static/chunks/4530abaaf272c463.js","/_next/static/chunks/4954f07e7ecfb4a1.js","/_next/static/chunks/191baeb662ac3658.js"],"default"]
-13:T1200,
+2:"/_next/static/chunks/3rcm06zqyny_w.js"
+3:"/_next/static/chunks/1r6ksfj3--ygm.js"
+4:"/_next/static/chunks/3c7g04ezj91et.js"
+5:"/_next/static/chunks/2t5r0ghvqubgt.js"
+6:"/_next/static/chunks/3mikfw9ecyqsf.js"
+7:"/_next/static/chunks/0cmd-f_3hhikb.js"
+8:I[27423,["$2","$3","$4","$5","$6","$7"],"ThemeProvider"]
+9:I[31080,["$2","$3","$4","$5","$6","$7"],"WavyBackground"]
+a:I[37196,["$2","$3","$4","$5","$6","$7"],"default"]
+b:I[39756,["$2","$3","$4","$5","$6","$7"],"default"]
+c:I[37457,["$2","$3","$4","$5","$6","$7"],"default"]
+d:"/_next/static/chunks/1znsml0-rxbd2.js"
+e:I[29306,["$2","$3","$4","$5","$6","$7","$d"],"default"]
+f:I[48320,["$2","$3","$4","$5","$6","$7"],"Footer"]
+12:"$Sreact.suspense"
+13:"/_next/static/chunks/2ttg_dtrv-eqz.js"
+14:I[20906,["$2","$3","$4","$5","$6","$7","$13"],"default"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2","$3","$4","$5","$6","$7"],"$1b"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2","$3","$4","$5","$6","$7"],"$1e"]
+21:I[68027,["$2","$3","$4","$5","$6","$7"],"default",1]
+:HL["/_next/static/chunks/23yk6tolz7-i8.css","style"]
+:HL["/_next/static/media/GeistMonoVF-s.p.1lv5tp2fpjxdz.woff","font",{"crossOrigin":"","type":"font/woff"}]
+:HL["/_next/static/media/GeistVF-s.p.0e569l9b0bre8.woff","font",{"crossOrigin":"","type":"font/woff"}]
+15:T1200,
 # **Integrating GitOps and Infrastructure as Code with Terraform and ArgoCD**
 
 <br />
@@ -74,92 +82,7 @@ This approach offers several benefits:
 ✅ **Secure database migrations** ensure consistency and data integrity.  
 ✅ **Seamless, rollback-ready microservices deployments** improve resilience.  
 ✅ **Enhanced observability and security** help teams monitor and manage applications effectively.  
-14:Ta1d,
-# **Debug Spring Boot app in Kubernetes**
-<br />
-Debugging a Spring Boot application running on Kubernetes (K8s) can be challenging, especially when the application is deployed in a production environment. Here are some tips to help you debug your Spring Boot application in K8s.
-<br />
-
-## **Enable Debugging in Your Spring Boot Application**
-<br />
-To enable debugging in your Spring Boot application, you need to add the following line to your config-map of a microservice as an environment variable:
-<br />
-```yaml
-JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,address=0.0.0.0:8000,
-server=y,suspend=n
-```
-
-This will enable debugging on port 8000.
-<br />
-SSL Debugging:
-
-```bash
-JAVA_TOOL_OPTIONS: -Djavax.net.debug=ALL
-```
-<br />
-## **Expose Debugging Port in Your K8s Deployment**
-
-To expose the debugging port in your K8s deployment, you need to add the following lines to your deployment.yaml file:
-
-```yaml
-spec:
-  template:
-    spec:
-      containers:
-      - name: container-name
-        image: image-name
-        ports:
-        - name: debug
-          containerPort: 8000
-
-```
-
-This will expose the debugging port on port 8000 in your container.
-
-## Port Forwarding to Your Local Machine
-
-To debug your Spring Boot application from your local machine, you need to forward the debugging port to your local machine. You can do this by running the following command:
-
-```bash
-kubectl port-forward {pod-name} 8000:8000
-```
-
-This will forward the debugging port from your K8s pod to your local machine.
-
-To expose the debugging port via K8s service, you can create a service.yaml file with the following contents:
-
-```yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: service-name
-spec:
-  selector:
-    app: app-name
-  ports:
-  - name: debug
-    port: 8000
-    targetPort: 8000
-
-```
-
-This will create a new service called service-name that maps the debugging port in your container to port 8000 on the service. You can then use the service IP to connect to the debugging port from your local machine.
-
-## **Debugging Your Spring Boot Application**
-
-Once you have forwarded the debugging port to your local machine, you can start debugging your Spring Boot application using your favorite IDE.
-
-In IntelliJ IDEA, you can create a new Remote Debug configuration by going to Run > Edit Configurations, clicking the + button, selecting Remote, and filling in the following fields:
-
-- Name: debug-name
-- Host: localhost
-- Port: 8000
-
-<br />
-<ZoomableImage src="/intellij_remote_debug.webp" />
-<br />
-Click Apply and then Debug to start debugging your Spring Boot application.
-15:T1b2a,
+16:T1b2a,
 In today's fast-paced software development landscape, maintaining clear and detailed delivery documentation is essential for ensuring smooth integrations and ongoing communication between development teams and integrators. In this blog post, we explore how a Python script can automate the creation of delivery documentation for microservices and manages release archiving in Jira. Following script content should serve only as an inspiration for you as your project can have different needs.
 
 <br/>
@@ -275,7 +198,92 @@ For each released version that meets the criteria, the function updates its stat
 ## **Conclusion**
 
 Automating the generation of delivery documentation is a powerful strategy for any organization working with microservices. The Python script described here not only creates a detailed markdown document that summarizes microservice releases but also helps maintain an organized release management process by archiving Jira releases. This results in improved communication, enhanced traceability, and overall efficiency in managing delivery pipelines.
-16:T83c,# **What is Ollama**
+17:Ta1d,
+# **Debug Spring Boot app in Kubernetes**
+<br />
+Debugging a Spring Boot application running on Kubernetes (K8s) can be challenging, especially when the application is deployed in a production environment. Here are some tips to help you debug your Spring Boot application in K8s.
+<br />
+
+## **Enable Debugging in Your Spring Boot Application**
+<br />
+To enable debugging in your Spring Boot application, you need to add the following line to your config-map of a microservice as an environment variable:
+<br />
+```yaml
+JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,address=0.0.0.0:8000,
+server=y,suspend=n
+```
+
+This will enable debugging on port 8000.
+<br />
+SSL Debugging:
+
+```bash
+JAVA_TOOL_OPTIONS: -Djavax.net.debug=ALL
+```
+<br />
+## **Expose Debugging Port in Your K8s Deployment**
+
+To expose the debugging port in your K8s deployment, you need to add the following lines to your deployment.yaml file:
+
+```yaml
+spec:
+  template:
+    spec:
+      containers:
+      - name: container-name
+        image: image-name
+        ports:
+        - name: debug
+          containerPort: 8000
+
+```
+
+This will expose the debugging port on port 8000 in your container.
+
+## Port Forwarding to Your Local Machine
+
+To debug your Spring Boot application from your local machine, you need to forward the debugging port to your local machine. You can do this by running the following command:
+
+```bash
+kubectl port-forward {pod-name} 8000:8000
+```
+
+This will forward the debugging port from your K8s pod to your local machine.
+
+To expose the debugging port via K8s service, you can create a service.yaml file with the following contents:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-name
+spec:
+  selector:
+    app: app-name
+  ports:
+  - name: debug
+    port: 8000
+    targetPort: 8000
+
+```
+
+This will create a new service called service-name that maps the debugging port in your container to port 8000 on the service. You can then use the service IP to connect to the debugging port from your local machine.
+
+## **Debugging Your Spring Boot Application**
+
+Once you have forwarded the debugging port to your local machine, you can start debugging your Spring Boot application using your favorite IDE.
+
+In IntelliJ IDEA, you can create a new Remote Debug configuration by going to Run > Edit Configurations, clicking the + button, selecting Remote, and filling in the following fields:
+
+- Name: debug-name
+- Host: localhost
+- Port: 8000
+
+<br />
+<ZoomableImage src="/intellij_remote_debug.webp" />
+<br />
+Click Apply and then Debug to start debugging your Spring Boot application.
+18:T83c,# **What is Ollama**
 Ollama is an open-source platform that runs open LLMs on your local machine (or a server). 
     It acts like a bridge between any open LLM and your machine, not only running them but also providing an API layer on top of them so that another application or service can use them.
 
@@ -353,8 +361,13 @@ export OLLAMA_KV_CACHE_TYPE=f16
 
 These settings can help optimize memory usage and speed when running large models locally.
 
-9:["$","$b",null,{"fallback":["$","div",null,{"className":"h-10 w-full flex justify-center items-center gap-2","children":[["$","div",null,{"className":"h-8 w-8 bg-gray-200 rounded animate-pulse"}],["$","div",null,{"className":"h-8 w-8 bg-gray-200 rounded animate-pulse"}],["$","div",null,{"className":"h-8 w-8 bg-gray-200 rounded animate-pulse"}]]}],"children":["$","$L12",null,{"posts":[{"slug":"argo-terraform-integration","slugAsParams":"argo-terraform-integration","title":"Integrating GitOps and IaC using ArgoCD and Terraform","description":"Solution architecture, which should enable us to integrate ArgoCD GitOps based deployment of microservices with Terraform together.","date":"$D2025-02-16T00:00:00.000Z","image":"/ArgoCD.png","category":"iac","published":true,"body":"$13","tags":["code","blog","gitops","argocd","terraform"]},{"slug":"important-aspects-of-microservices-architecture","slugAsParams":"important-aspects-of-microservices-architecture","title":"Important aspects of microservices architecture and development","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Azure.png","category":"architecture","published":true,"body":"\n# **Important aspects of microservices architecture and development**\n\n<br />\nComing soon!\n<br />","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"debug-spring-app-in-k8s","slugAsParams":"debug-spring-app-in-k8s","title":"Debug Spring Boot app in Kubernetes","description":"Remote Debugging of your Java application made easy","date":"$D2025-02-16T00:00:00.000Z","image":"/Spring.png","category":"development","published":true,"body":"$14","tags":["code","blog","gitops","argocd","terraform"]},{"slug":"how-to-start-with-argocd-for-microservices","slugAsParams":"how-to-start-with-argocd-for-microservices","title":"How to start with ArgoCD deployment when using microservices","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/GitLab.png","category":"gitops","published":true,"body":"\n# **How to start with ArgoCD deployment when using microservices**\n\n<br />\nComing soon!\n<br />\n\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"microservice-tracing","slugAsParams":"microservice-tracing","title":"Microservice tracing using Jaeger","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Jaeger.png","category":"monitoring","published":true,"body":"\n\n# **Microservice tracing using Jaeger**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"migrating-monolithic-app-deployment-into-k8s","slugAsParams":"migrating-monolithic-app-deployment-into-k8s","title":"Migrating monolithic app deployment into Kubernetes","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Kubernetes.png","category":"architecture","published":true,"body":"\n# **Migrating monolithic app deployment into Kubernetes**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"automating-delivery-docu-gen","slugAsParams":"automating-delivery-docu-gen","title":"Automating delivery documentation using Python","description":"Automate your delivery documentation for your customer via simple scripting in Python","date":"$D2025-02-28T00:00:00.000Z","image":"/Python.png","category":"automation","published":true,"body":"$15","tags":["code","blog","delivery","cd","automation"]},{"slug":"ollama-cheatsheet","slugAsParams":"ollama-cheatsheet","title":"Tweaking GenAI LLMs locally using Ollama","description":"A quick reference guide for running GenAI LLM models and tweaking them using Ollama.","date":"$D2025-01-29T00:00:00.000Z","image":"/Ollama.png","category":"ai","published":true,"body":"$16","tags":["code","blog"]},{"slug":"gitops-centered-dev-environment","slugAsParams":"gitops-centered-dev-environment","title":"GitOps centered development environment using FluxCD","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/ArgoCD.png","category":"gitops","published":true,"body":"\n# **GitOps centered development environment using FluxCD**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]}]}]}]
-e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-17:I[27201,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"IconMark"]
-10:[["$","title","0",{"children":"Ing. Marián Ferenc - Blog"}],["$","meta","1",{"name":"description","content":"Blog Page of Ing. Marián Ferenc portfolio"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.0b3bf435.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L17","3",{}]]
-c:null
+11:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$12",null,{"fallback":["$","div",null,{"className":"flex h-10 w-full items-center justify-center gap-2","children":[["$","div",null,{"className":"h-8 w-8 animate-pulse rounded bg-gray-200"}],["$","div",null,{"className":"h-8 w-8 animate-pulse rounded bg-gray-200"}],["$","div",null,{"className":"h-8 w-8 animate-pulse rounded bg-gray-200"}]]}],"children":["$","$L14",null,{"posts":[{"slug":"argo-terraform-integration","slugAsParams":"argo-terraform-integration","title":"Integrating GitOps and IaC using ArgoCD and Terraform","description":"Solution architecture, which should enable us to integrate ArgoCD GitOps based deployment of microservices with Terraform together.","date":"$D2025-02-16T00:00:00.000Z","image":"/ArgoCD.png","category":"iac","published":true,"body":"$15","tags":["code","blog","gitops","argocd","terraform"]},{"slug":"automating-delivery-docu-gen","slugAsParams":"automating-delivery-docu-gen","title":"Automating delivery documentation using Python","description":"Automate your delivery documentation for your customer via simple scripting in Python","date":"$D2025-02-28T00:00:00.000Z","image":"/Python.png","category":"automation","published":true,"body":"$16","tags":["code","blog","delivery","cd","automation"]},{"slug":"debug-spring-app-in-k8s","slugAsParams":"debug-spring-app-in-k8s","title":"Debug Spring Boot app in Kubernetes","description":"Remote Debugging of your Java application made easy","date":"$D2025-02-16T00:00:00.000Z","image":"/Spring.png","category":"development","published":true,"body":"$17","tags":["code","blog","gitops","argocd","terraform"]},{"slug":"gitops-centered-dev-environment","slugAsParams":"gitops-centered-dev-environment","title":"GitOps centered development environment using FluxCD","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/ArgoCD.png","category":"gitops","published":true,"body":"\n# **GitOps centered development environment using FluxCD**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"how-to-start-with-argocd-for-microservices","slugAsParams":"how-to-start-with-argocd-for-microservices","title":"How to start with ArgoCD deployment when using microservices","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/GitLab.png","category":"gitops","published":true,"body":"\n# **How to start with ArgoCD deployment when using microservices**\n\n<br />\nComing soon!\n<br />\n\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"important-aspects-of-microservices-architecture","slugAsParams":"important-aspects-of-microservices-architecture","title":"Important aspects of microservices architecture and development","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Azure.png","category":"architecture","published":true,"body":"\n# **Important aspects of microservices architecture and development**\n\n<br />\nComing soon!\n<br />","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"microservice-tracing","slugAsParams":"microservice-tracing","title":"Microservice tracing using Jaeger","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Jaeger.png","category":"monitoring","published":true,"body":"\n\n# **Microservice tracing using Jaeger**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"migrating-monolithic-app-deployment-into-k8s","slugAsParams":"migrating-monolithic-app-deployment-into-k8s","title":"Migrating monolithic app deployment into Kubernetes","description":"Coming soon","date":"$D2025-02-28T00:00:00.000Z","image":"/Kubernetes.png","category":"architecture","published":true,"body":"\n# **Migrating monolithic app deployment into Kubernetes**\n\n<br />\nComing soon!\n<br />\n","tags":["code","blog","gitops","fluxcd","development"]},{"slug":"ollama-cheatsheet","slugAsParams":"ollama-cheatsheet","title":"Tweaking GenAI LLMs locally using Ollama","description":"A quick reference guide for running GenAI LLM models and tweaking them using Ollama.","date":"$D2025-01-29T00:00:00.000Z","image":"/Ollama.png","category":"ai","published":true,"body":"$18","tags":["code","blog"]}]}]}],["$L19"],"$L1a"]}],"p":false,"v":null}}]]
+10:[["children",{"s":"blog","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$Lb",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":null},"c":"$Q11"}]]
+0:{"P":null,"c":["","blog"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/23yk6tolz7-i8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3rcm06zqyny_w.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1r6ksfj3--ygm.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3c7g04ezj91et.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/2t5r0ghvqubgt.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/3mikfw9ecyqsf.js","async":true,"nonce":"$undefined"}],["$","script","script-5",{"src":"/_next/static/chunks/0cmd-f_3hhikb.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-theme":"dark","children":["$","body",null,{"className":"MCSGAW_variable fDTvyq_variable neural-grid flex min-h-screen flex-col antialiased","children":["$","$L8",null,{"defaultTheme":"dark","storageKey":"theme-mode","children":[["$","$L9",null,{"className":"absolute inset-0 -z-10 h-full w-full"}],["$","$La",null,{"children":["$","$Lb",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$Le",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$Lf",null,{}]]}]}]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":"$L1d"}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$21",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/23yk6tolz7-i8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"0PSF8K-vjUXtWJX68gzfo"}
+22:I[97367,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+19:["$","script","script-0",{"src":"/_next/static/chunks/2ttg_dtrv-eqz.js","async":true,"nonce":"$undefined"}]
+1a:["$","$L22",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+1d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+24:I[27201,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+20:[["$","title","0",{"children":"Ing. Marián Ferenc - Blog"}],["$","meta","1",{"name":"description","content":"Blog Page of Ing. Marián Ferenc portfolio"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L24","3",{}]]
+23:null
